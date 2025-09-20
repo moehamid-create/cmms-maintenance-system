@@ -1,0 +1,303 @@
+{% extends 'cmms/base.html' %}
+{% load static %}
+
+{% block title %}{{ work_order.title }} - Work Order Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>
+                <i class="fas fa-clipboard-list me-2"></i>{{ work_order.title }}
+                <small class="text-muted">({{ work_order.work_order_number }})</small>
+            </h1>
+            <div>
+                <a href="{% url 'cmms:work_order_list' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to List
+                </a>
+                <a href="/admin/cmms/workorder/{{ work_order.id }}/change/" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i>Edit Work Order
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Work Order Information -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Work Order Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Work Order #:</strong></td>
+                                <td>{{ work_order.work_order_number }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Equipment:</strong></td>
+                                <td>
+                                    <a href="{% url 'cmms:equipment_detail' work_order.equipment.id %}" class="text-decoration-none">
+                                        {{ work_order.equipment.tag_number }} - {{ work_order.equipment.name }}
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Status:</strong></td>
+                                <td>
+                                    <span class="badge bg-{% if work_order.status == 'completed' %}success{% elif work_order.status == 'in_progress' %}warning{% elif work_order.status == 'open' %}info{% else %}secondary{% endif %}">
+                                        {{ work_order.get_status_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Priority:</strong></td>
+                                <td>
+                                    <span class="badge bg-{% if work_order.priority == 'emergency' %}danger{% elif work_order.priority == 'urgent' %}warning{% elif work_order.priority == 'high' %}primary{% else %}secondary{% endif %}">
+                                        {{ work_order.get_priority_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Assigned To:</strong></td>
+                                <td>{{ work_order.assigned_to.get_full_name|default:work_order.assigned_to.username|default:"Unassigned" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Requested By:</strong></td>
+                                <td>{{ work_order.requested_by.get_full_name|default:work_order.requested_by.username }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Scheduled Date:</strong></td>
+                                <td>
+                                    {% if work_order.scheduled_date %}
+                                        {% if work_order.is_overdue %}
+                                            <span class="text-danger">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                                {{ work_order.scheduled_date|date:"M d, Y H:i" }} (OVERDUE)
+                                            </span>
+                                        {% else %}
+                                            {{ work_order.scheduled_date|date:"M d, Y H:i" }}
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted">Not scheduled</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Started Date:</strong></td>
+                                <td>{{ work_order.started_date|date:"M d, Y H:i"|default:"Not started" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Completed Date:</strong></td>
+                                <td>{{ work_order.completed_date|date:"M d, Y H:i"|default:"Not completed" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estimated Duration:</strong></td>
+                                <td>
+                                    {% if work_order.estimated_duration_hours %}
+                                        {{ work_order.estimated_duration_hours }} hours
+                                    {% else %}
+                                        Not specified
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Actual Duration:</strong></td>
+                                <td>
+                                    {% if work_order.actual_duration_hours %}
+                                        {{ work_order.actual_duration_hours }} hours
+                                    {% else %}
+                                        Not recorded
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Created:</strong></td>
+                                <td>{{ work_order.created_at|date:"M d, Y H:i" }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <hr>
+                <h6><strong>Description:</strong></h6>
+                <p>{{ work_order.description }}</p>
+                
+                {% if work_order.notes %}
+                <hr>
+                <h6><strong>Notes:</strong></h6>
+                <p>{{ work_order.notes }}</p>
+                {% endif %}
+                
+                {% if work_order.resolution_notes %}
+                <hr>
+                <h6><strong>Resolution Notes:</strong></h6>
+                <p>{{ work_order.resolution_notes }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Cost Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td><strong>Estimated Cost:</strong></td>
+                        <td>
+                            {% if work_order.estimated_cost %}
+                                ${{ work_order.estimated_cost|floatformat:2 }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Actual Cost:</strong></td>
+                        <td>
+                            {% if work_order.actual_cost %}
+                                ${{ work_order.actual_cost|floatformat:2 }}
+                            {% else %}
+                                Not recorded
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        {% if work_order.maintenance_type %}
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">Maintenance Type</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>{{ work_order.maintenance_type.name }}</strong></p>
+                {% if work_order.maintenance_type.description %}
+                    <p class="text-muted">{{ work_order.maintenance_type.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Tasks -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Tasks</h5>
+                <a href="/admin/cmms/maintenancetask/add/?work_order={{ work_order.id }}" class="btn btn-sm btn-primary">
+                    <i class="fas fa-plus me-1"></i>Add Task
+                </a>
+            </div>
+            <div class="card-body">
+                {% if tasks %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Completed By</th>
+                                    <th>Completed At</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for task in tasks %}
+                                <tr>
+                                    <td>{{ task.order }}</td>
+                                    <td>{{ task.title }}</td>
+                                    <td>{{ task.description|truncatechars:50 }}</td>
+                                    <td>
+                                        {% if task.is_completed %}
+                                            <span class="badge bg-success">Completed</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">Pending</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ task.completed_by.get_full_name|default:task.completed_by.username|default:"-" }}</td>
+                                    <td>{{ task.completed_at|date:"M d, Y H:i"|default:"-" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No tasks found for this work order.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Parts Used -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Parts Used</h5>
+                <a href="/admin/cmms/workorderpart/add/?work_order={{ work_order.id }}" class="btn btn-sm btn-primary">
+                    <i class="fas fa-plus me-1"></i>Add Part
+                </a>
+            </div>
+            <div class="card-body">
+                {% if parts_used %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Part Number</th>
+                                    <th>Part Name</th>
+                                    <th>Quantity Used</th>
+                                    <th>Unit Cost</th>
+                                    <th>Total Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for part in parts_used %}
+                                <tr>
+                                    <td>{{ part.spare_part.part_number }}</td>
+                                    <td>{{ part.spare_part.name }}</td>
+                                    <td>{{ part.quantity_used }}</td>
+                                    <td>
+                                        {% if part.unit_cost %}
+                                            ${{ part.unit_cost|floatformat:2 }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if part.total_cost %}
+                                            ${{ part.total_cost|floatformat:2 }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No parts used in this work order.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

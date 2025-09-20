@@ -1,0 +1,162 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 12:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Dashboard
+msgid "CMMS Dashboard"
+msgstr "لوحة تحكم نظام إدارة الصيانة"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Work Orders"
+msgstr "أوامر العمل"
+
+msgid "Assets"
+msgstr "الأصول"
+
+msgid "Buildings"
+msgstr "المباني"
+
+msgid "Total Work Orders"
+msgstr "إجمالي أوامر العمل"
+
+msgid "Open Work Orders"
+msgstr "أوامر العمل المفتوحة"
+
+msgid "Overdue Work Orders"
+msgstr "أوامر العمل المتأخرة"
+
+msgid "Completion Rate"
+msgstr "معدل الإنجاز"
+
+msgid "Total Assets"
+msgstr "إجمالي الأصول"
+
+msgid "Operational Assets"
+msgstr "الأصول التشغيلية"
+
+msgid "Under Maintenance"
+msgstr "تحت الصيانة"
+
+msgid "Out of Service"
+msgstr "خارج الخدمة"
+
+msgid "Work Order Status Distribution"
+msgstr "توزيع حالة أوامر العمل"
+
+msgid "Asset Status Distribution"
+msgstr "توزيع حالة الأصول"
+
+msgid "Recent Work Orders"
+msgstr "أوامر العمل الأخيرة"
+
+msgid "Work Order #"
+msgstr "رقم أمر العمل"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Priority"
+msgstr "الأولوية"
+
+msgid "Assigned To"
+msgstr "مُعيّن لـ"
+
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+msgid "Created"
+msgstr "تاريخ الإنشاء"
+
+msgid "No recent work orders"
+msgstr "لا توجد أوامر عمل حديثة"
+
+# Work Order Status
+msgid "New"
+msgstr "جديد"
+
+msgid "Approved"
+msgstr "موافق عليه"
+
+msgid "Assigned"
+msgstr "مُعيّن"
+
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+msgid "On Hold"
+msgstr "معلق"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Cancelled"
+msgstr "ملغي"
+
+# Work Order Priority
+msgid "Low"
+msgstr "منخفضة"
+
+msgid "Medium"
+msgstr "متوسطة"
+
+msgid "High"
+msgstr "عالية"
+
+msgid "Critical"
+msgstr "حرجة"
+
+# Asset Status
+msgid "Operational"
+msgstr "تشغيلي"
+
+msgid "Out of Service"
+msgstr "خارج الخدمة"
+
+msgid "Under Maintenance"
+msgstr "تحت الصيانة"
+
+msgid "Retired"
+msgstr "متقاعد"
+
+# Additional Dashboard Strings
+msgid "No data available"
+msgstr "لا توجد بيانات متاحة"
+
+msgid "CMMS System"
+msgstr "نظام إدارة الصيانة"
+
+# Work Order Types
+msgid "Preventive Maintenance"
+msgstr "الصيانة الوقائية"
+
+msgid "Corrective Maintenance"
+msgstr "الصيانة التصحيحية"
+
+msgid "Emergency Repair"
+msgstr "إصلاح طارئ"
+
+msgid "Inspection"
+msgstr "فحص"
+
+msgid "Other"
+msgstr "أخرى"

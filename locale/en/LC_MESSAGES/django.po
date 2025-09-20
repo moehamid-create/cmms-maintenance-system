@@ -1,0 +1,162 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 12:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Dashboard
+msgid "CMMS Dashboard"
+msgstr "CMMS Dashboard"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Work Orders"
+msgstr "Work Orders"
+
+msgid "Assets"
+msgstr "Assets"
+
+msgid "Buildings"
+msgstr "Buildings"
+
+msgid "Total Work Orders"
+msgstr "Total Work Orders"
+
+msgid "Open Work Orders"
+msgstr "Open Work Orders"
+
+msgid "Overdue Work Orders"
+msgstr "Overdue Work Orders"
+
+msgid "Completion Rate"
+msgstr "Completion Rate"
+
+msgid "Total Assets"
+msgstr "Total Assets"
+
+msgid "Operational Assets"
+msgstr "Operational Assets"
+
+msgid "Under Maintenance"
+msgstr "Under Maintenance"
+
+msgid "Out of Service"
+msgstr "Out of Service"
+
+msgid "Work Order Status Distribution"
+msgstr "Work Order Status Distribution"
+
+msgid "Asset Status Distribution"
+msgstr "Asset Status Distribution"
+
+msgid "Recent Work Orders"
+msgstr "Recent Work Orders"
+
+msgid "Work Order #"
+msgstr "Work Order #"
+
+msgid "Title"
+msgstr "Title"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Priority"
+msgstr "Priority"
+
+msgid "Assigned To"
+msgstr "Assigned To"
+
+msgid "Due Date"
+msgstr "Due Date"
+
+msgid "Created"
+msgstr "Created"
+
+msgid "No recent work orders"
+msgstr "No recent work orders"
+
+# Work Order Status
+msgid "New"
+msgstr "New"
+
+msgid "Approved"
+msgstr "Approved"
+
+msgid "Assigned"
+msgstr "Assigned"
+
+msgid "In Progress"
+msgstr "In Progress"
+
+msgid "On Hold"
+msgstr "On Hold"
+
+msgid "Completed"
+msgstr "Completed"
+
+msgid "Cancelled"
+msgstr "Cancelled"
+
+# Work Order Priority
+msgid "Low"
+msgstr "Low"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "High"
+msgstr "High"
+
+msgid "Critical"
+msgstr "Critical"
+
+# Asset Status
+msgid "Operational"
+msgstr "Operational"
+
+msgid "Out of Service"
+msgstr "Out of Service"
+
+msgid "Under Maintenance"
+msgstr "Under Maintenance"
+
+msgid "Retired"
+msgstr "Retired"
+
+# Additional Dashboard Strings
+msgid "No data available"
+msgstr "No data available"
+
+msgid "CMMS System"
+msgstr "CMMS System"
+
+# Work Order Types
+msgid "Preventive Maintenance"
+msgstr "Preventive Maintenance"
+
+msgid "Corrective Maintenance"
+msgstr "Corrective Maintenance"
+
+msgid "Emergency Repair"
+msgstr "Emergency Repair"
+
+msgid "Inspection"
+msgstr "Inspection"
+
+msgid "Other"
+msgstr "Other"

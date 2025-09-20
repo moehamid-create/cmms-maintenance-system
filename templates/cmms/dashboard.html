@@ -1,0 +1,214 @@
+{% extends 'cmms/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - CMMS System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+        </h1>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ total_equipment }}</h4>
+                        <p class="card-text">Total Equipment</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-tools fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ operational_equipment }}</h4>
+                        <p class="card-text">Operational</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ maintenance_equipment }}</h4>
+                        <p class="card-text">Under Maintenance</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-wrench fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ overdue_maintenance }}</h4>
+                        <p class="card-text">Overdue Maintenance</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-exclamation-triangle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Work Orders Statistics -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ open_work_orders }}</h4>
+                        <p class="card-text">Open Work Orders</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-clipboard-list fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-secondary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ in_progress_work_orders }}</h4>
+                        <p class="card-text">In Progress</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-play-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ overdue_work_orders }}</h4>
+                        <p class="card-text">Overdue Work Orders</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional Statistics -->
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">{{ low_stock_parts }}</h4>
+                        <p class="card-text">Low Stock Parts</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-boxes fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Work Orders -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-history me-2"></i>Recent Work Orders
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_work_orders %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Work Order #</th>
+                                    <th>Title</th>
+                                    <th>Equipment</th>
+                                    <th>Status</th>
+                                    <th>Priority</th>
+                                    <th>Assigned To</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for work_order in recent_work_orders %}
+                                <tr>
+                                    <td>
+                                        <a href="{% url 'cmms:work_order_detail' work_order.id %}" class="text-decoration-none">
+                                            {{ work_order.work_order_number }}
+                                        </a>
+                                    </td>
+                                    <td>{{ work_order.title|truncatechars:50 }}</td>
+                                    <td>
+                                        <a href="{% url 'cmms:equipment_detail' work_order.equipment.id %}" class="text-decoration-none">
+                                            {{ work_order.equipment.tag_number }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{% if work_order.status == 'completed' %}success{% elif work_order.status == 'in_progress' %}warning{% elif work_order.status == 'open' %}info{% else %}secondary{% endif %}">
+                                            {{ work_order.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{% if work_order.priority == 'emergency' %}danger{% elif work_order.priority == 'urgent' %}warning{% elif work_order.priority == 'high' %}primary{% else %}secondary{% endif %}">
+                                            {{ work_order.get_priority_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ work_order.assigned_to.get_full_name|default:work_order.assigned_to.username|default:"Unassigned" }}</td>
+                                    <td>{{ work_order.created_at|date:"M d, Y" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No recent work orders found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

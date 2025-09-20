@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "CMMS Dashboard" %}{% endblock %}
+
+{% block content %}
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="h2">
+                    <i class="fas fa-tachometer-alt me-2"></i>{% trans "Dashboard" %}
+                    {% if organization %}
+                        <small class="text-muted">- {{ organization.name }}</small>
+                    {% endif %}
+                </h1>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="row mb-4">
+            <!-- Work Orders KPI -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    {% trans "Total Work Orders" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_work_orders }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-wrench fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open Work Orders KPI -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    {% trans "Open Work Orders" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ open_work_orders }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-clock fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overdue Work Orders KPI -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-danger shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                    {% trans "Overdue Work Orders" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ overdue_work_orders }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Rate KPI -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    {% trans "Completion Rate" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ completion_rate }}%</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asset KPIs -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    {% trans "Total Assets" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_assets }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-cogs fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    {% trans "Operational Assets" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ operational_assets }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-check fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    {% trans "Under Maintenance" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ maintenance_assets }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-tools fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card kpi-card border-left-danger shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                    {% trans "Out of Service" %}
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ out_of_service_assets }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-times-circle fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <!-- Work Order Status Chart -->
+            <div class="col-xl-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">{% trans "Work Order Status Distribution" %}</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="workOrderStatusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset Status Chart -->
+            <div class="col-xl-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">{% trans "Asset Status Distribution" %}</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="assetStatusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Work Orders -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">{% trans "Recent Work Orders" %}</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>{% trans "Work Order #" %}</th>
+                                        <th>{% trans "Title" %}</th>
+                                        <th>{% trans "Status" %}</th>
+                                        <th>{% trans "Priority" %}</th>
+                                        <th>{% trans "Assigned To" %}</th>
+                                        <th>{% trans "Due Date" %}</th>
+                                        <th>{% trans "Created" %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for wo in recent_work_orders %}
+                                    <tr>
+                                        <td>{{ wo.work_order_number }}</td>
+                                        <td>{{ wo.title }}</td>
+                                        <td>
+                                            <span class="badge {{ wo.status_display_class }} status-badge">
+                                                {{ wo.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge {{ wo.priority_display_class }} status-badge">
+                                                {{ wo.get_priority_display }}
+                                            </span>
+                                        </td>
+                                        <td>{{ wo.assigned_to.get_full_name|default:"Unassigned" }}</td>
+                                        <td>{{ wo.due_date|date:"M d, Y"|default:"-" }}</td>
+                                        <td>{{ wo.created_at|date:"M d, Y" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">{% trans "No recent work orders" %}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Work Order Status Chart
+        const workOrderStatusCtx = document.getElementById('workOrderStatusChart').getContext('2d');
+        const workOrderStatusData = {{ work_order_status|safe }};
+        
+        if (workOrderStatusData && workOrderStatusData.length > 0) {
+            new Chart(workOrderStatusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: workOrderStatusData.map(item => item.status),
+                    datasets: [{
+                        data: workOrderStatusData.map(item => item.count),
+                        backgroundColor: [
+                            '#6c757d', '#17a2b8', '#ffc107', '#007bff', '#fd7e14', '#28a745', '#dc3545'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        } else {
+            // Show empty state
+            workOrderStatusCtx.fillText('{% trans "No data available" %}', 10, 50);
+        }
+
+        // Asset Status Chart
+        const assetStatusCtx = document.getElementById('assetStatusChart').getContext('2d');
+        const assetStatusData = {{ asset_status|safe }};
+        
+        if (assetStatusData && assetStatusData.length > 0) {
+            new Chart(assetStatusCtx, {
+                type: 'pie',
+                data: {
+                    labels: assetStatusData.map(item => item.status),
+                    datasets: [{
+                        data: assetStatusData.map(item => item.count),
+                        backgroundColor: [
+                            '#28a745', '#ffc107', '#dc3545', '#6c757d'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        } else {
+            // Show empty state
+            assetStatusCtx.fillText('{% trans "No data available" %}', 10, 50);
+        }
+    </script>
+{% endblock %}
