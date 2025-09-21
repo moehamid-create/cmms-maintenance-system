@@ -25,6 +25,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sites",
     "rest_framework",
+    "rest_framework.authtoken",
+    "drf_spectacular",
+    "django_filters",
     "corsheaders",
     "crispy_forms",
     "crispy_bootstrap5",
@@ -34,6 +37,7 @@ INSTALLED_APPS = [
     "import_export",
     "django_cleanup.apps.CleanupConfig",
     "django_celery_beat",
+    "apps.api",
     "apps.accounts",
     "apps.organizations",
     "apps.buildings",
@@ -134,6 +138,75 @@ LANGUAGE_COOKIE_SECURE = False
 LANGUAGE_COOKIE_HTTPONLY = False
 LANGUAGE_COOKIE_SAMESITE = 'Lax'
 
+# Django REST Framework
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
+    ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
+    ],
+}
+
+# drf-spectacular settings
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'CMMS API',
+    'DESCRIPTION': 'Comprehensive Computerized Maintenance Management System API with bilingual support',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
+    'SCHEMA_PATH_PREFIX': '/api/',
+    'TAGS': [
+        {'name': 'Authentication', 'description': 'User authentication and authorization'},
+        {'name': 'Organizations', 'description': 'Multi-tenant organization management'},
+        {'name': 'Buildings', 'description': 'Facility and building management'},
+        {'name': 'Assets', 'description': 'Asset and equipment management'},
+        {'name': 'Work Orders', 'description': 'Work order lifecycle management'},
+        {'name': 'Maintenance', 'description': 'Preventive maintenance and scheduling'},
+        {'name': 'Inventory', 'description': 'Parts and inventory management'},
+        {'name': 'Vendors', 'description': 'Vendor and contract management'},
+        {'name': 'Notifications', 'description': 'Multi-channel notification system'},
+        {'name': 'Reports', 'description': 'Analytics and reporting'},
+    ],
+    'SWAGGER_UI_SETTINGS': {
+        'deepLinking': True,
+        'persistAuthorization': True,
+        'displayOperationId': True,
+        'filter': True,
+        'tagsSorter': 'alpha',
+        'operationsSorter': 'alpha',
+    },
+    'REDOC_UI_SETTINGS': {
+        'hideDownloadButton': False,
+        'hideHostname': False,
+        'hideLoading': False,
+        'nativeScrollbars': False,
+        'pathInMiddlePanel': False,
+        'requiredPropsFirst': True,
+        'sortPropsAlphabetically': True,
+        'theme': {
+            'colors': {
+                'primary': {
+                    'main': '#1976d2'
+                }
+            }
+        }
+    }
+}
+
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
@@ -163,6 +236,62 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+        "rest_framework.renderers.BrowsableAPIRenderer",
+    ],
+}
+
+# drf-spectacular settings
+SPECTACULAR_SETTINGS = {
+    "TITLE": "CMMS API",
+    "DESCRIPTION": "Comprehensive Computerized Maintenance Management System API with bilingual support",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SCHEMA_PATH_PREFIX": "/api/",
+    "TAGS": [
+        {"name": "Authentication", "description": "User authentication and authorization"},
+        {"name": "Organizations", "description": "Multi-tenant organization management"},
+        {"name": "Buildings", "description": "Facility and building management"},
+        {"name": "Assets", "description": "Asset and equipment management"},
+        {"name": "Work Orders", "description": "Work order lifecycle management"},
+        {"name": "Maintenance", "description": "Preventive maintenance and scheduling"},
+        {"name": "Inventory", "description": "Parts and inventory management"},
+        {"name": "Vendors", "description": "Vendor and contract management"},
+        {"name": "Notifications", "description": "Multi-channel notification system"},
+        {"name": "Reports", "description": "Analytics and reporting"},
+    ],
+    "SWAGGER_UI_SETTINGS": {
+        "deepLinking": True,
+        "persistAuthorization": True,
+        "displayOperationId": True,
+        "filter": True,
+        "tagsSorter": "alpha",
+        "operationsSorter": "alpha",
+    },
+    "REDOC_UI_SETTINGS": {
+        "hideDownloadButton": False,
+        "hideHostname": False,
+        "hideLoading": False,
+        "nativeScrollbars": False,
+        "pathInMiddlePanel": False,
+        "requiredPropsFirst": True,
+        "sortPropsAlphabetically": True,
+        "theme": {
+            "colors": {
+                "primary": {
+                    "main": "#1976d2"
+                }
+            }
+        }
+    }
 }
 
 # CORS settings

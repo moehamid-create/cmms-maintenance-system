@@ -34,6 +34,9 @@ urlpatterns = [
     
     # i18n URLs
     path('i18n/', include('django.conf.urls.i18n')),
+    
+    # API URLs
+    path('api/', include('apps.api.urls')),
 ]
 
 # Add i18n patterns for the main app

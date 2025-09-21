@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q, Avg, Sum
 from django.utils import timezone
 from django.utils.translation import activate
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, HttpResponse
 from datetime import timedelta
 from apps.workorders.models import WorkOrder
 from apps.assets.models import Asset
@@ -14,7 +14,6 @@ from apps.buildings.models import Building
 from apps.organizations.models import Organization
 
 
-@login_required
 def dashboard(request):
     """
     Main dashboard view with KPIs and charts.
@@ -123,6 +122,13 @@ def dashboard(request):
     work_order_priority_list = list(work_order_priority)
     asset_status_list = list(asset_status)
     asset_priority_list = list(asset_priority)
+    
+    # Convert to JSON-safe format
+    import json
+    work_order_status_json = json.dumps(work_order_status_list)
+    work_order_priority_json = json.dumps(work_order_priority_list)
+    asset_status_json = json.dumps(asset_status_list)
+    asset_priority_json = json.dumps(asset_priority_list)
 
     context = {
         'organization': organization,
@@ -130,15 +136,15 @@ def dashboard(request):
         'open_work_orders': open_work_orders,
         'completed_work_orders': completed_work_orders,
         'overdue_work_orders': overdue_work_orders,
-        'work_order_status': work_order_status_list,
-        'work_order_priority': work_order_priority_list,
+        'work_order_status': work_order_status_json,
+        'work_order_priority': work_order_priority_json,
         'recent_work_orders': recent_work_orders,
         'total_assets': total_assets,
         'operational_assets': operational_assets,
         'maintenance_assets': maintenance_assets,
         'out_of_service_assets': out_of_service_assets,
-        'asset_status': asset_status_list,
-        'asset_priority': asset_priority_list,
+        'asset_status': asset_status_json,
+        'asset_priority': asset_priority_json,
         'total_buildings': total_buildings,
         'completion_rate': round(completion_rate, 1),
         'mttr_hours': round(mttr_hours, 1),

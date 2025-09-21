@@ -21,17 +21,17 @@
         <div class="row mb-4">
             <!-- Work Orders KPI -->
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-primary shadow h-100 py-2">
+                <div class="card kpi-card border-start border-primary border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-primary text-uppercase mb-1">
                                     {% trans "Total Work Orders" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_work_orders }}</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ total_work_orders }}</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-wrench fa-2x text-gray-300"></i>
+                                <i class="fas fa-wrench fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -40,17 +40,17 @@
 
             <!-- Open Work Orders KPI -->
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-warning shadow h-100 py-2">
+                <div class="card kpi-card border-start border-warning border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-warning text-uppercase mb-1">
                                     {% trans "Open Work Orders" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ open_work_orders }}</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ open_work_orders }}</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-clock fa-2x text-gray-300"></i>
+                                <i class="fas fa-clock fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -59,17 +59,17 @@
 
             <!-- Overdue Work Orders KPI -->
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-danger shadow h-100 py-2">
+                <div class="card kpi-card border-start border-danger border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-danger text-uppercase mb-1">
                                     {% trans "Overdue Work Orders" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ overdue_work_orders }}</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ overdue_work_orders }}</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                                <i class="fas fa-exclamation-triangle fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -78,17 +78,17 @@
 
             <!-- Completion Rate KPI -->
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-success shadow h-100 py-2">
+                <div class="card kpi-card border-start border-success border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-success text-uppercase mb-1">
                                     {% trans "Completion Rate" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ completion_rate }}%</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ completion_rate }}%</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                <i class="fas fa-check-circle fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -99,17 +99,17 @@
         <!-- Asset KPIs -->
         <div class="row mb-4">
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-info shadow h-100 py-2">
+                <div class="card kpi-card border-start border-info border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-info text-uppercase mb-1">
                                     {% trans "Total Assets" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_assets }}</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ total_assets }}</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-cogs fa-2x text-gray-300"></i>
+                                <i class="fas fa-cogs fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -117,17 +117,17 @@
             </div>
 
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-success shadow h-100 py-2">
+                <div class="card kpi-card border-start border-success border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-success text-uppercase mb-1">
                                     {% trans "Operational Assets" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ operational_assets }}</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ operational_assets }}</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-check fa-2x text-gray-300"></i>
+                                <i class="fas fa-check fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -135,17 +135,17 @@
             </div>
 
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-warning shadow h-100 py-2">
+                <div class="card kpi-card border-start border-warning border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-warning text-uppercase mb-1">
                                     {% trans "Under Maintenance" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ maintenance_assets }}</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ maintenance_assets }}</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-tools fa-2x text-gray-300"></i>
+                                <i class="fas fa-tools fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -153,17 +153,17 @@
             </div>
 
             <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card kpi-card border-left-danger shadow h-100 py-2">
+                <div class="card kpi-card border-start border-danger border-4 shadow h-100 py-2">
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                        <div class="row g-0 align-items-center">
+                            <div class="col me-2">
+                                <div class="text-xs fw-bold text-danger text-uppercase mb-1">
                                     {% trans "Out of Service" %}
                                 </div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ out_of_service_assets }}</div>
+                                <div class="h5 mb-0 fw-bold text-dark">{{ out_of_service_assets }}</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-times-circle fa-2x text-gray-300"></i>
+                                <i class="fas fa-times-circle fa-2x text-muted"></i>
                             </div>
                         </div>
                     </div>
@@ -177,7 +177,7 @@
             <div class="col-xl-6 mb-4">
                 <div class="card shadow">
                     <div class="card-header py-3">
-                        <h6 class="m-0 font-weight-bold text-primary">{% trans "Work Order Status Distribution" %}</h6>
+                        <h6 class="m-0 fw-bold text-primary">{% trans "Work Order Status Distribution" %}</h6>
                     </div>
                     <div class="card-body">
                         <div class="chart-container">
@@ -191,7 +191,7 @@
             <div class="col-xl-6 mb-4">
                 <div class="card shadow">
                     <div class="card-header py-3">
-                        <h6 class="m-0 font-weight-bold text-primary">{% trans "Asset Status Distribution" %}</h6>
+                        <h6 class="m-0 fw-bold text-primary">{% trans "Asset Status Distribution" %}</h6>
                     </div>
                     <div class="card-body">
                         <div class="chart-container">
@@ -207,7 +207,7 @@
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header py-3">
-                        <h6 class="m-0 font-weight-bold text-primary">{% trans "Recent Work Orders" %}</h6>
+                        <h6 class="m-0 fw-bold text-primary">{% trans "Recent Work Orders" %}</h6>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -278,12 +278,20 @@
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: false
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
                 }
             });
         } else {
             // Show empty state
-            workOrderStatusCtx.fillText('{% trans "No data available" %}', 10, 50);
+            workOrderStatusCtx.font = '16px Arial';
+            workOrderStatusCtx.fillStyle = '#6c757d';
+            workOrderStatusCtx.textAlign = 'center';
+            workOrderStatusCtx.fillText('{% trans "No data available" %}', 150, 150);
         }
 
         // Asset Status Chart
@@ -304,12 +312,20 @@
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: false
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
                 }
             });
         } else {
             // Show empty state
-            assetStatusCtx.fillText('{% trans "No data available" %}', 10, 50);
+            assetStatusCtx.font = '16px Arial';
+            assetStatusCtx.fillStyle = '#6c757d';
+            assetStatusCtx.textAlign = 'center';
+            assetStatusCtx.fillText('{% trans "No data available" %}', 150, 150);
         }
     </script>
 {% endblock %}

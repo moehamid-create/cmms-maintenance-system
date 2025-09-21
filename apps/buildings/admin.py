@@ -10,7 +10,7 @@ class BuildingAdmin(admin.ModelAdmin):
     """Admin configuration for Building model."""
     list_display = [
         'name', 'organization', 'address', 'building_type', 
-        'floors_count', 'is_active', 'created_at'
+        'get_floors_count', 'is_active', 'created_at'
     ]
     list_filter = [
         'organization', 'building_type', 'is_active', 'created_at'
@@ -24,7 +24,7 @@ class BuildingAdmin(admin.ModelAdmin):
             'fields': ('name', 'organization', 'address', 'description')
         }),
         (_('Building Details'), {
-            'fields': ('building_type', 'floors_count', 'total_area', 'year_built')
+            'fields': ('building_type', 'total_area', 'year_built')
         }),
         (_('Status'), {
             'fields': ('is_active',)
@@ -35,10 +35,10 @@ class BuildingAdmin(admin.ModelAdmin):
         }),
     )
 
-    def floors_count(self, obj):
+    def get_floors_count(self, obj):
         """Display the number of floors for this building."""
         return obj.floors.count()
-    floors_count.short_description = _('Floors Count')
+    get_floors_count.short_description = _('Floors Count')
 
 
 @admin.register(Floor)
